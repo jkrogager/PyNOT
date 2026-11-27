@@ -12,22 +12,10 @@ from PyQt5.QtWidgets import QFileDialog
 
 class DataFlag(IntFlag):
     """16-bit integer flag"""
-    BAD_SPECTRUM      = 2**0    # Bad spectrum or no signal
-    BAD_FLUXCALIB     = 2**1    # Problem with flux calibration
-    BAD_SKYSUB        = 2**2    # Problem with sky subtraction
-    WRONG_Z           = 2**3    # Incorrect redshift
-    Z_VI_CONFIRM      = 2**4    # Assigned if the redshift has been updated
-    BROAD_LINE        = 2**5    # Spectrum has broad lines
-    NARROW_LINE       = 2**6    # Spectrum has narrow lines
-    PASSIVE_GALAXY    = 2**7    # Spectrum is a passive galaxy without emission lines
-    NO_SIGNAL         = 2**8    # No identifiable features in the spectrum
+    YES               = 2**0    # Bad spectrum or no signal
+    NO                = 2**1    # Problem with flux calibration
+    MAYBE             = 2**2    # Problem with sky subtraction
     BAL_QSO           = 2**9    # Broad absorption line quasar
-    ABS_QSO           = 2**10   # Absorption associated with quasar
-    DLA_INTERVENING   = 2**11   # Damped Lyman Alpha absorption
-    ABS_INTERVENING   = 2**12   # Damped Lyman Alpha absorption
-    STAR              = 2**13   # Stellar classification
-    BAD_JOIN          = 2**14   # Badly joined arms of 4MOST
-
 
     def get_flags(self):
         return [flag.name for flag in DataFlag if flag in self]
