@@ -15,7 +15,8 @@ class DataFlag(IntFlag):
     YES               = 2**0    # Bad spectrum or no signal
     NO                = 2**1    # Problem with flux calibration
     MAYBE             = 2**2    # Problem with sky subtraction
-    BAL_QSO           = 2**9    # Broad absorption line quasar
+    BAL_QSO           = 2**3    # Broad absorption line quasar
+    Z_VI_CONFIRM      = 2**4    # Visually confirm redshift
 
     def get_flags(self):
         return [flag.name for flag in DataFlag if flag in self]
