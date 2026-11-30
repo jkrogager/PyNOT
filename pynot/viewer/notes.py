@@ -247,7 +247,7 @@ def write_notes_to_file(notes: dict[str, TargetNote], flags: dict[str, DataFlag]
         else:
             serializer = to_table
             writer = write_table
-            if not filename.endswith('.fits', '.csv'):
+            if not filename.endswith(('.fits', '.csv')):
                 filename += '.csv'
 
     else:
